@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# 3DGS / 大型模型與中間輸出檔（避免塞爆 GitHub 容量）
+*.ply
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+outputs/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

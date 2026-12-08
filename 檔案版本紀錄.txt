@@ -1,0 +1,7 @@
+deer.mp4 : 原模型加大視角直出
+
+以下都是在流程3到外部請gemini修補mask區域後優化單一角度的過程
+
+deer_refined_refined.mp4 : 使用到包含refine_3dgs.py，但我發現像是鹿後腿周圍地板預測出來的距離就不太對；而單視角深度很精準這件事情應該是SHARP的賣點之一，他的推論也很快，如果交給他再預測另一個角度或許更好
+deer_fused.mp4 : 由官方SHARP模型產生新角度.ply 再交由 fuse_sharp_ply.py 處理，但當時的版本沒有把原始拉絲點剃除而造成部分遮擋(同樣可在路的後腿發現)
+deer_fused_v2.mp4 : 永久剔除原始拉絲點 與 局部解凍遮罩視錐內舊點的 Opacity 同時整合進 fuse_sharp_ply.py
